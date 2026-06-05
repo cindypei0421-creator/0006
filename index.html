@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾光軌跡 | 個人學習歷程網站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F8F9FA;
+            color: #4A4A4A;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .morandi-bg-primary { background-color: #A3B18A; }
+        .morandi-text-primary { color: #588157; }
+        
+        /* 滾動彈跳動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+
+        /* 彈出視窗動畫 */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="morandi-bg-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl tracking-widest">拾光軌跡</div>
+            <div class="flex space-x-2 md:space-x-6 text-sm md:text-base">
+                <a href="#home" class="nav-link px-2 md:px-3 py-2 transition">首頁</a>
+                <a href="#science" class="nav-link px-2 md:px-3 py-2 transition">科學探究</a>
+                <a href="#logic" class="nav-link px-2 md:px-3 py-2 transition">邏輯數理</a>
+                <a href="#activities" class="nav-link px-2 md:px-3 py-2 transition">多元活動</a>
+                <a href="#self-learning" class="nav-link px-2 md:px-3 py-2 transition">自主學習</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="max-w-6xl mx-auto py-12 md:py-16 px-4 reveal">
+        <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row items-center gap-10">
+            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-[#DDE5B6] flex-shrink-0">
+                <img src="https://via.placeholder.com/200/A3B18A/ffffff?text=ME" alt="Profile" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 morandi-text-primary">你好，我是 [你的名字]</h1>
+                <p class="text-lg leading-relaxed text-gray-600 mb-6">
+                    目前就讀高二，這是一個紀錄我如何從「被動學習」轉向「主動探究」的數位空間。我不僅關注學科分數，更在乎解決問題的過程與跨領域的連結。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-4 py-1 bg-[#DDE5B6] text-[#588157] rounded-full text-sm font-medium">科學探究家</span>
+                    <span class="px-4 py-1 bg-[#DDE5B6] text-[#588157] rounded-full text-sm font-medium">邏輯思考者</span>
+                    <span class="px-4 py-1 bg-[#DDE5B6] text-[#588157] rounded-full text-sm font-medium">跨域實踐者</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto pb-12 px-4">
+        <h2 class="text-2xl font-bold text-center mb-12 text-[#3C6E71] reveal">核心能力與成果展示</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-[#81A1C1] reveal">
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl mr-3">🔬</span>
+                    <h3 class="text-xl font-bold text-[#5E81AC]">科學探究與實作</h3>
+                </div>
+                <p class="text-gray-500 mb-6 text-sm">整合物化生實驗，展現觀察、假設與驗證的循環。</p>
+                <a href="#detail-science" class="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:shadow-inner transition">
+                    <span>物理/化學/生物：探究成果報告</span>
+                    <span class="text-xs text-blue-400 font-bold">點擊往下看詳情 ↓</span>
+                </a>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-[#8FBCBB] reveal">
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl mr-3">🧮</span>
+                    <h3 class="text-xl font-bold text-[#3B7E7C]">邏輯思考與數理</h3>
+                </div>
+                <p class="text-gray-500 mb-6 text-sm">運用數學邏輯與運算思維，解決複雜的抽象問題。</p>
+                <a href="#detail-logic" class="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:shadow-inner transition">
+                    <span>數學：IMC 國際數學競賽心得</span>
+                    <span class="text-xs text-teal-500 font-bold">點擊往下看詳情 ↓</span>
+                </a>
+            </div>
+
+            <div id="activities" class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-[#BF616A] reveal">
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl mr-3">🎭</span>
+                    <h3 class="text-xl font-bold text-[#A0525A]">多元活動探索</h3>
+                </div>
+                <p class="text-gray-500 mb-6 text-sm">透過跨領域活動與藝術，培養同理心與團隊合作力。</p>
+                <ul class="space-y-3">
+                    <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:shadow-inner transition cursor-pointer" onclick="location.href='#detail-activities'">
+                        <span>語文/社會：國文作文與地理地圖繪製</span>
+                        <span class="text-xs text-red-400 font-bold">點擊往下看詳情 ↓</span>
+                    </li>
+                    <li onclick="openModal()" class="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:bg-red-50 hover:shadow-inner transition cursor-pointer border border-dashed border-red-200">
+                        <span class="font-medium text-gray-700">多元表現總覽（幹部、競賽、活動）</span>
+                        <span class="text-xs text-red-500 font-bold">點擊彈出畫面 →</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-[#A3B18A] reveal">
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl mr-3">💡</span>
+                    <h3 class="text-xl font-bold text-[#588157]">自主學習專區</h3>
+                </div>
+                <p class="text-gray-500 mb-6 text-sm">課表之外的熱情，是我最具主動性的證明。</p>
+                <a href="#detail-self-learning" class="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:shadow-inner transition">
+                    <span>專題：描出人生 - 貼圖設計與發行</span>
+                    <span class="text-xs text-green-600 font-bold">點擊往下看詳情 ↓</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto pb-24 px-4">
+        <h2 class="text-2xl font-bold text-center mb-12 text-[#3C6E71] reveal">📂 歷程成果詳細內容</h2>
+
+        <div class="space-y-16">
+            
+            <div id="detail-science" class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 reveal scroll-mt-20">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-150">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=80&h=80&q=80" alt="科學探究" class="w-12 h-12 md:w-16 md:h-16 rounded-xl object-cover shadow-sm bg-blue-100">
+                    <div>
+                        <span class="text-xs font-bold text-[#5E81AC] bg-blue-50 px-2 py-0.5 rounded">NATURAL SCIENCE</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-0.5">科學探究與實作</h3>
+                    </div>
+                </div>
+                <div class="prose max-w-none text-gray-600 space-y-4 text-sm md:text-base">
+                    <p class="font-medium text-gray-700">📌 成果重點：高一至高二實驗整合紀錄與探究報告</p>
+                    <p>在此區域你可以撰寫詳細的實驗心路歷程。例如：在物理與化學的探究實作課程中，我們小組如何針對特定的變因進行假設，並透過反覆的實驗修正數據。這不僅讓我學會使用科學儀器，更鍛鍊了從失敗中尋找根本原因的耐性。</p>
+                    <p>在生物實驗中，透過對細胞與組織的精密觀察，我將課本上的理論具體化，並獨立完成了邏輯嚴謹的結案報告。</p>
+                </div>
+            </div>
+
+            <div id="detail-logic" class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 reveal scroll-mt-20">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-150">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=80&h=80&q=80" alt="邏輯數理" class="w-12 h-12 md:w-16 md:h-16 rounded-xl object-cover shadow-sm bg-teal-100">
+                    <div>
+                        <span class="text-xs font-bold text-[#3B7E7C] bg-teal-50 px-2 py-0.5 rounded">MATHEMATICS & LOGIC</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-0.5">邏輯思考與數理</h3>
+                    </div>
+                </div>
+                <div class="prose max-w-none text-gray-600 space-y-4 text-sm md:text-base">
+                    <p class="font-medium text-gray-700">📌 成果重點：IMC 國際數學競賽挑戰與數理思維養成</p>
+                    <p>數學對我而言不只是公式，更是一場邏輯推導的解謎遊戲。準備 IMC 國際數學競賽的過程中，我接觸到了許多超越課堂限制的靈活題型。這段歷程培養了我「面對陌生難題時，如何冷靜拆解步驟」的抗壓性。</p>
+                    <p>此外，在選修電腦概論與科普筆記中，我嘗試將數學邏輯應用到運算思維中，理解程式與代數之間的優雅連結。</p>
+                </div>
+            </div>
+
+            <div id="detail-activities" class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 reveal scroll-mt-20">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-150">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=80&h=80&q=80" alt="多元活動" class="w-12 h-12 md:w-16 md:h-16 rounded-xl object-cover shadow-sm bg-red-100">
+                    <div>
+                        <span class="text-xs font-bold text-[#A0525A] bg-red-50 px-2 py-0.5 rounded">HUMANITIES & ART</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-0.5">多元活動探索</h3>
+                    </div>
+                </div>
+                <div class="prose max-w-none text-gray-600 space-y-4 text-sm md:text-base">
+                    <p class="font-medium text-gray-700">📌 成果重點：國文寫作素養、社會地理繪製與跨領域內省</p>
+                    <p>透過語文與社會學科的跨界探索，我學習用更多元、包容的角度觀察世界。在地理地圖繪製中，我將抽象的空間資料轉化為視覺化的地圖成果；在國文寫作中，我訓練自己對時事與生活經驗進行深度批判與內省。</p>
+                    <p class="text-xs text-gray-400 italic">※ 如欲查看班級幹部、太鼓表演等其他校內外多元表現，請點擊上方區塊的「點擊彈出畫面」按鈕。※</p>
+                </div>
+            </div>
+
+            <div id="detail-self-learning" class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 reveal scroll-mt-20">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-150">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=80&h=80&q=80" alt="自主學習" class="w-12 h-12 md:w-16 md:h-16 rounded-xl object-cover shadow-sm bg-green-100">
+                    <div>
+                        <span class="text-xs font-bold text-[#588157] bg-green-50 px-2 py-0.5 rounded">AUTONOMOUS LEARNING</span>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-0.5">自主學習專區</h3>
+                    </div>
+                </div>
+                <div class="prose max-w-none text-gray-600 space-y-4 text-sm md:text-base">
+                    <p class="font-medium text-gray-700">📌 成果重點：專題研究「描出人生 - LINE 貼圖設計、上架與發行」</p>
+                    <p>自主學習是我最引以為傲的舞台。不受課堂框架限制，我出於對插畫與品牌設計的熱情，獨自規劃了完整的原創貼圖專案。從初期的草稿發想、色彩心理學應用，到實際通過 LINE 官方審查並成功發行。</p>
+                    <p>這場完整的實踐，不僅讓我掌握了數位繪圖工具的技術，更讓我體驗到了專案經理（PM）從零到有規劃進度並解決突發狀況的實戰力。</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="activityModal" class="modal fixed inset-0 bg-black/50 z-50 flex items-center justify-center opacity-0 pointer-events-none p-4">
+        <div class="bg-[#F8F9FA] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative shadow-2xl">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+            
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold tracking-widest text-[#A3B18A] bg-[#DDE5B6]/40 px-3 py-1 rounded-full">EXTRA-CURRICULAR</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-[#3C6E71] mt-2">多元表現成果總覽</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 category-card shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-2xl mb-4">👥</div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-2">幹部經歷</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-4">包含班級服務（如班親會協助）與社團幹部經驗，展現責任感。</p>
+                    </div>
+                    <button class="w-full text-center py-2 rounded-xl bg-[#A3B18A] text-white text-sm font-medium hover:bg-[#8F9F77]">進入查看</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 category-card shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-2xl mb-4">🏆</div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-2">競賽參與紀錄</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-4">收錄高中重點競賽挑戰，如數學 IMC 競賽，著重於抗壓性。</p>
+                    </div>
+                    <button class="w-full text-center py-2 rounded-xl bg-[#BF616A] text-white text-sm font-medium hover:bg-[#A8525A]">進入查看</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 category-card shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-2xl mb-4">🌟</div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-2">其他多元表現</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-4">整合精彩亮點，包含太鼓表演的默契配合、天文營隊心得。</p>
+                    </div>
+                    <a href="https://canva.link/q01aad1i5xs7kz8" target="_blank" class="w-full text-center py-2 rounded-xl bg-[#3B7E7C] text-white text-sm font-medium hover:bg-[#2F6664] block transition-colors shadow-sm">進入查看</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="morandi-bg-primary text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-sm opacity-75">© 2026 [你的名字] | 拾光軌跡 學習成果發表</p>
+        </div>
+    </footer>
+
+    <script>
+        // 滾動動畫控制
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 控制彈出視窗開關
+        function openModal() {
+            const modal = document.getElementById('activityModal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-1', 'pointer-events-auto');
+        }
+        function closeModal() {
+            const modal = document.getElementById('activityModal');
+            modal.classList.remove('opacity-1', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
